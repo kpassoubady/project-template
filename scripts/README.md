@@ -26,10 +26,14 @@ Renders Mermaid (`.mmd`) diagrams for course slides using the Mermaid CLI (`mmdc
 ### Usage
 
 ```bash
-./scripts/build-diagrams.sh [day-folder] [--svg|--png|--both]
+./scripts/build-diagrams.sh [day-folder] [--svg|--png|--both] [-p <path>]
 ```
 
 - `day-folder`: `day1-session1`, `day2-session2`, or `all` (default: `all`)
+- `-p <path>`: build diagrams found directly under `<path>` instead of the
+  standard `slides/slides-2-day-am-pm/<day-folder>/diagrams` layout; overrides
+  `day-folder`. Use this for repos whose diagrams live elsewhere (e.g. a flat
+  `day1/diagrams/` folder).
 - `--svg`: generate SVG only (default)
 - `--png`: generate PNG only
 - `--both`: generate both SVG and PNG
@@ -40,11 +44,13 @@ Examples:
 ./scripts/build-diagrams.sh
 ./scripts/build-diagrams.sh day1-session1 --png
 ./scripts/build-diagrams.sh day2-session2 --both
+./scripts/build-diagrams.sh -p day1/diagrams --both
 ```
 
 ### Notes
 
-- Diagrams are read from `slides/slides-2-day-am-pm/<day-folder>/diagrams/`.
+- Diagrams are read from `slides/slides-2-day-am-pm/<day-folder>/diagrams/`,
+  or from `-p <path>` directly if provided.
 - The script uses a transparent background and `neutral` theme by default.
 - SVG output may use `print-color-adjust.css` to preserve exact label colors during the PDF-to-SVG step.
 - SVG output receives an additional edge casing via `add-edge-casing.py` if needed.
